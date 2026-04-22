@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Observación – Técnica de Investigación</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a2e;
+    --cream: #f5f0e8;
+    --teal: #2a7f7f;
+    --teal-light: #3aa8a8;
+    --gold: #c9993a;
+    --rust: #b84c1e;
+    --sage: #5a7d5a;
+    --paper: #faf7f2;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 24px 16px;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--ink);
+    overflow: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 36px 40px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: var(--teal);
+    opacity: 0.25;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 40%;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.2;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 7vw, 72px);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+  .header h1 span {
+    color: var(--teal-light);
+  }
+  .header-sub {
+    margin-top: 10px;
+    font-size: 13px;
+    opacity: 0.7;
+    font-weight: 300;
+  }
+  .eye-icon {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 64px;
+    opacity: 0.15;
+  }
+
+  /* GRID BODY */
+  .body {
+    padding: 32px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .card {
+    border: 1.5px solid var(--ink);
+    padding: 20px;
+    position: relative;
+    background: #fff;
+  }
+  .card.full { grid-column: 1 / -1; }
+  .card.teal { background: var(--teal); color: #fff; }
+  .card.gold-bg { background: var(--gold); color: #fff; }
+
+  .card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.12;
+    position: absolute;
+    top: 8px; right: 14px;
+  }
+  .card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid currentColor;
+    opacity: 0.9;
+  }
+
+  /* Definiciones */
+  .def-item { margin-bottom: 14px; }
+  .def-item:last-child { margin-bottom: 0; }
+  .def-author {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 3px;
+  }
+  .card.teal .def-author { color: var(--gold); }
+  .def-text {
+    font-size: 12.5px;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* Tipos */
+  .tipos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .tipo-chip {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 2px;
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .tipo-chip .tipo-label {
+    font-size: 9px;
+    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  /* Importancia */
+  .importancia-text {
+    font-size: 13px;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .highlight-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--teal);
+    margin-top: 12px;
+    padding-left: 14px;
+    border-left: 3px solid var(--teal);
+    line-height: 1.4;
+  }
+
+  /* Ventajas / Desventajas */
+  .vd-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .vd-col { padding: 16px; }
+  .vd-col:first-child {
+    border-right: 1.5px solid var(--ink);
+    background: #f0fff0;
+  }
+  .vd-col:last-child { background: #fff5f5; }
+  .vd-title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .vd-title.v { color: var(--sage); }
+  .vd-title.d { color: var(--rust); }
+  .vd-list { list-style: none; }
+  .vd-list li {
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 300;
+    padding: 5px 0;
+    border-bottom: 1px dashed rgba(0,0,0,0.1);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .vd-list li::before { flex-shrink: 0; margin-top: 2px; font-size: 10px; }
+  .vd-col:first-child .vd-list li::before { content: '✓'; color: var(--sage); }
+  .vd-col:last-child .vd-list li::before { content: '✕'; color: var(--rust); }
+
+  /* Conclusiones */
+  .conclusiones-list { list-style: none; }
+  .conclusiones-list li {
+    font-size: 12.5px;
+    line-height: 1.55;
+    font-weight: 300;
+    padding: 8px 0 8px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    position: relative;
+  }
+  .conclusiones-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    font-size: 11px;
+    opacity: 0.7;
+    top: 9px;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 16px 40px;
+    font-size: 10px;
+    opacity: 0.85;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .footer span { opacity: 0.7; }
+
+  @media (max-width: 600px) {
+    .body { grid-template-columns: 1fr; padding: 20px 18px; }
+    .card.full { grid-column: 1; }
+    .tipos-grid { grid-template-columns: 1fr 1fr; }
+    .vd-grid { grid-template-columns: 1fr; }
+    .vd-col:first-child { border-right: none; border-bottom: 1.5px solid var(--ink); }
+    .eye-icon { display: none; }
+    .footer { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="tag">Orientación Educativa I · Grupo D</div>
+    <h1>La<br><span>Observación</span></h1>
+    <p class="header-sub">Técnicas de Investigación en la Orientación Educativa</p>
+    <div class="eye-icon">👁</div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- Definiciones -->
+    <div class="card teal" style="grid-column: 1 / -1;">
+      <span class="card-num">01</span>
+      <h2>Definiciones</h2>
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;">
+        <div class="def-item">
+          <div class="def-author">Pardinas (1989)</div>
+          <div class="def-text">Acción de mirar detenidamente algo para asimilar en detalle la naturaleza del fenómeno investigado.</div>
+        </div>
+        <div class="def-item">
+          <div class="def-author">Bunge (1969)</div>
+          <div class="def-text">Procedimiento empírico elemental de la ciencia que tiene por objeto uno o varios hechos de la realidad actual.</div>
+        </div>
+        <div class="def-item">
+          <div class="def-author">Ruiz Olabuénaga (1996)</div>
+          <div class="def-text">Técnica de recogida de información que consiste en observar a la vez que participar en las actividades del grupo investigado.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tipos -->
+    <div class="card">
+      <span class="card-num">02</span>
+      <h2>Tipos de Observación</h2>
+      <div class="tipos-grid">
+        <div class="tipo-chip">
+          <span class="tipo-label">Participación</span>
+          Participante
+        </div>
+        <div class="tipo-chip">
+          <span class="tipo-label">Participación</span>
+          No participante
+        </div>
+        <div class="tipo-chip">
+          <span class="tipo-label">Control</span>
+          Sistemática
+        </div>
+        <div class="tipo-chip">
+          <span class="tipo-label">Control</span>
+          No sistemática
+        </div>
+        <div class="tipo-chip">
+          <span class="tipo-label">Lugar</span>
+          En campo
+        </div>
+        <div class="tipo-chip">
+          <span class="tipo-label">Lugar</span>
+          En laboratorio
+        </div>
+        <div class="tipo-chip">
+          <span class="tipo-label">Observadores</span>
+          Individual
+        </div>
+        <div class="tipo-chip">
+          <span class="tipo-label">Observadores</span>
+          En equipo
+        </div>
+      </div>
+    </div>
+
+    <!-- Importancia -->
+    <div class="card">
+      <span class="card-num">03</span>
+      <h2>Importancia en Orientación Educativa</h2>
+      <p class="importancia-text">Permite al orientador detectar dificultades conductuales, emocionales y académicas del estudiante en su entorno natural, sin que este se sienta evaluado directamente.</p>
+      <p class="importancia-text" style="margin-top:10px;">Es especialmente valiosa para obtener información que no se puede recoger por medio de cuestionarios o entrevistas, como conductas espontáneas y reacciones no verbales.</p>
+      <div class="highlight-quote">"Ver para comprender, comprender para orientar."</div>
+    </div>
+
+    <!-- Ventajas / Desventajas -->
+    <div class="card full" style="padding:0; overflow:hidden;">
+      <div style="padding: 16px 20px 0; border-bottom: 1.5px solid var(--ink);">
+        <h2 style="border-bottom:none; padding-bottom:0; font-family:'Playfair Display',serif; font-size:14px; text-transform:uppercase; letter-spacing:1.5px;">04 · Ventajas & Desventajas</h2>
+      </div>
+      <div class="vd-grid">
+        <div class="vd-col">
+          <div class="vd-title v">Ventajas</div>
+          <ul class="vd-list">
+            <li>Datos directos obtenidos en el entorno natural del sujeto</li>
+            <li>No requiere que el sujeto lea o escriba</li>
+            <li>Útil con niños y personas con limitaciones comunicativas</li>
+            <li>Capta comportamientos espontáneos y no verbales</li>
+          </ul>
+        </div>
+        <div class="vd-col">
+          <div class="vd-title d">Desventajas</div>
+          <ul class="vd-list">
+            <li>Posible subjetividad del observador</li>
+            <li>Requiere tiempo y práctica especializada</li>
+            <li>Efecto Hawthorne: el observado puede cambiar su conducta</li>
+            <li>Limitada para observar procesos internos o actitudes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conclusiones -->
+    <div class="card gold-bg full">
+      <span class="card-num">05</span>
+      <h2>Conclusiones</h2>
+      <ul class="conclusiones-list">
+        <li>La observación es una técnica fundamental que permite obtener información de primera mano sobre el comportamiento del estudiante.</li>
+        <li>Su efectividad depende directamente del nivel de entrenamiento y objetividad del orientador.</li>
+        <li>Complementa eficazmente otras técnicas como la entrevista y el cuestionario, enriqueciendo el proceso de orientación.</li>
+        <li>El contexto natural en que se realiza la observación garantiza mayor autenticidad en los datos recolectados.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <strong>Bibliografía:</strong>
+      <span>Pardinas, F. (1989). <em>Metodología y técnicas de investigación.</em> Siglo XXI. · Bunge, M. (1969). <em>La investigación científica.</em> Ariel. · Ruiz Olabuénaga, J.I. (1996). <em>Metodología de la investigación cualitativa.</em> Deusto.</span>
+    </div>
+    <div>
+      <span>USAC · Escuela de Ciencias Psicológicas · Orientación Educativa I · 2026</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
